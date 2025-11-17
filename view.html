@@ -24,12 +24,15 @@
       padding-top: var(--safe-area-inset-top);
       padding-bottom: var(--safe-area-inset-bottom);
       box-sizing: border-box;
+      touch-action: none;
+      overscroll-behavior: contain;
     }
     .stage {
       position: relative; inset: 0; height: 100%; width: 100%;
       display: grid; place-items: center; overflow: hidden;
       perspective: 1400px;
       perspective-origin: center;
+      touch-action: none;
     }
     .box {
       position: relative;
