@@ -286,17 +286,17 @@
     function drawPrintGuides({ photoX, photoY, photoSizePx, pxPerCm }) {
       const borderStroke = Math.max(2, pxPerCm * 0.05);
       const dashSize = Math.max(6, pxPerCm * 0.25);
-      const borderInset = borderStroke / 2;
+      const guideInsetPx = pxPerCm * 0.05;
 
       previewCtx.save();
       previewCtx.strokeStyle = '#1d4ed8';
       previewCtx.lineWidth = borderStroke;
       previewCtx.setLineDash([dashSize, dashSize * 0.8]);
       previewCtx.strokeRect(
-        borderInset,
-        borderInset,
-        previewCanvas.width - borderStroke,
-        previewCanvas.height - borderStroke
+        photoX - guideInsetPx,
+        photoY - guideInsetPx,
+        photoSizePx + guideInsetPx * 2,
+        photoSizePx + guideInsetPx * 2
       );
       previewCtx.restore();
 
